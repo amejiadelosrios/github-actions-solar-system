@@ -24,6 +24,12 @@ jobs:
           with:
             node-version: 20
     
+        - name: Cache NPM dependencies
+          uses: actions/cache@v4
+          with:
+            path: ~/.npm
+            key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json') }}
+
         - name: Install Dependencies
           run: npm install
     
@@ -36,9 +42,3 @@ jobs:
           with:
             name: Mocha-Test-Result
             path: test-results.xml
-        
-        - name: Cache NPM dependencies
-          uses: actions/cache@v3
-          with:
-            path: ~/.npm
-            key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
